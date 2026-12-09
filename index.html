@@ -1,461 +1,587 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>🎄 Christmas Wish Tree</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Wish Tree</title>
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-body{
-    overflow:hidden;
-    height:100vh;
-    font-family:"Microsoft YaHei",sans-serif;
-    background:linear-gradient(
-        to bottom,
-        #03152b,
-        #0a2d4f,
-        #0f486f
+body {
+    min-height: 100vh;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: white;
+    background: radial-gradient(
+        ellipse at bottom,
+        #194b60,
+        #081c35 55%,
+        #030b1b
     );
 }
 
-/* 星空 */
-
-#stars{
-    position:fixed;
-    inset:0;
+header {
+    position: relative;
+    text-align: center;
+    padding: 26px 10px 15px;
+    z-index: 2;
 }
 
-.star{
-    position:absolute;
-    width:3px;
-    height:3px;
-    border-radius:50%;
-    background:white;
-    animation:twinkle 2s infinite;
+h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: normal;
+    letter-spacing: 4px;
+    color: #ffe6b0;
+    text-shadow: 0 0 25px #ffc76a70;
 }
 
-@keyframes twinkle{
+.subtitle {
+    margin-top: 10px;
+    color: #b2c8df;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
 
-    0%,100%{
-        opacity:.2;
+/* 星空与雪花 */
+
+#sky {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .15; }
+    to { opacity: .95; }
+}
+
+.snow {
+    position: absolute;
+    top: -30px;
+    color: white;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    from {
+        transform: translate(0, -30px);
     }
-
-    50%{
-        opacity:1;
+    to {
+        transform: translate(60px, 110vh);
     }
 }
 
-/* 雪花 */
+/* 页面布局 */
 
-.snow{
-    position:fixed;
-    color:white;
-    pointer-events:none;
-    animation:snow linear infinite;
+.scene {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 320px 1fr;
+    align-items: center;
+    gap: 22px;
+    max-width: 1700px;
+    margin: auto;
+    min-height: 68vh;
+    padding: 25px 30px 130px;
 }
 
-@keyframes snow{
+.wish-area {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    gap: 15px 12px;
+}
 
-    from{
-        transform:translateY(-10vh);
+/* 小型愿望泡泡 */
+
+.wish {
+    position: relative;
+    width: 116px;
+    height: 90px;
+    padding: 12px;
+    border: 1px solid var(--glow);
+    border-radius: 28px 28px 25px 25px;
+    background: linear-gradient(
+        145deg,
+        var(--tint),
+        rgba(255, 255, 255, .035)
+    );
+    backdrop-filter: blur(10px);
+    box-shadow:
+        inset 0 0 15px #ffffff10,
+        0 0 16px var(--tint);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    cursor: pointer;
+    color: white;
+    animation: floating 5s ease-in-out infinite;
+    transition: box-shadow .3s, scale .3s;
+}
+
+.wish:hover {
+    scale: 1.1;
+    box-shadow: 0 0 30px var(--glow);
+    z-index: 10;
+    animation-play-state: paused;
+}
+
+.wish::before {
+    content: "✧";
+    position: absolute;
+    top: 4px;
+    right: 12px;
+    font-size: 11px;
+    color: var(--glow);
+}
+
+.wish-text {
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: center;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+.wish-author {
+    margin-top: 7px;
+    font-size: 10px;
+    color: #d1dfed;
+    text-align: right;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
     }
-
-    to{
-        transform:translateY(110vh);
+    50% {
+        transform: translateY(-6px);
     }
 }
 
 /* 圣诞树 */
 
-.tree-wrap{
-
-    position:absolute;
-
-    left:50%;
-    top:50%;
-
-    transform:
-    translate(-50%,-50%);
-
-    z-index:100;
+.tree-wrap {
+    position: relative;
+    width: 320px;
+    margin: auto;
+    text-align: center;
 }
 
-.tree{
-    width:420px;
-    height:560px;
-    position:relative;
+.tree-wrap svg {
+    width: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 15px 25px #0005);
 }
 
-.star-top{
-
-    position:absolute;
-
-    top:-50px;
-
-    left:50%;
-
-    transform:translateX(-50%);
-
-    color:gold;
-
-    font-size:80px;
-
-    z-index:9999;
-
-    text-shadow:
-    0 0 20px gold,
-    0 0 40px gold,
-    0 0 80px gold;
-
-    animation:pulse 2s infinite;
+.top-star {
+    transform-origin: 160px 42px;
+    animation: starPulse 3s infinite;
 }
 
-@keyframes pulse{
+@keyframes starPulse {
+    0%, 100% { opacity: .8; }
+    50% { opacity: 1; }
+}
 
-    50%{
-        transform:
-        translateX(-50%)
-        scale(1.2);
+.tree-light {
+    animation: lightBlink 2s infinite alternate;
+}
+
+@keyframes lightBlink {
+    from { opacity: .35; }
+    to { opacity: 1; }
+}
+
+.tree-caption {
+    margin-top: 12px;
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: #ffe6b0;
+    font-size: 15px;
+}
+
+.counter {
+    margin-top: 10px;
+    color: #a4bfd6;
+    font-size: 12px;
+}
+
+/* 底部许愿输入框 */
+
+.panel {
+    position: fixed;
+    left: 50%;
+    bottom: 25px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    width: min(620px, 94vw);
+    border: 1px solid #ffffff25;
+    border-radius: 22px;
+    background: #10243cdd;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 10px 40px #0005;
+    z-index: 100;
+}
+
+.panel input {
+    width: 100%;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #ffffff20;
+    background: #ffffff0c;
+    color: white;
+    border-radius: 12px;
+    outline: none;
+    font-size: 14px;
+}
+
+.panel input:focus {
+    border-color: #e8c785;
+}
+
+.panel input::placeholder {
+    color: #a4b4c6;
+}
+
+#wishAuthor {
+    flex: .5;
+}
+
+#wishText {
+    flex: 1.5;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.add-btn {
+    padding: 13px 18px;
+    white-space: nowrap;
+    color: #493219;
+    font-weight: bold;
+    background: linear-gradient(
+        135deg, #fff0bf, #d8aa58
+    );
+    border-radius: 12px;
+}
+
+.add-btn:hover {
+    box-shadow: 0 0 20px #ffd78070;
+}
+
+/* 愿望弹窗 */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #020817bb;
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-box {
+    position: relative;
+    width: min(480px, 90vw);
+    padding: 40px 30px;
+    border: 1px solid #ffe0a870;
+    border-radius: 30px;
+    background: linear-gradient(
+        145deg, #243f56, #101f36
+    );
+    box-shadow: 0 0 70px #ffd08020;
+    text-align: center;
+}
+
+.modal-decoration {
+    color: #ffe0a8;
+    font-size: 35px;
+    margin-bottom: 25px;
+}
+
+.big-text {
+    font-size: 28px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    max-height: 50vh;
+    overflow-y: auto;
+}
+
+.big-author {
+    color: #bbcede;
+    margin-top: 25px;
+    font-size: 16px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 13px;
+    right: 18px;
+    background: transparent;
+    color: white;
+    font-size: 25px;
+}
+
+.delete-btn {
+    background: transparent;
+    color: #e4a0a0;
+    margin-top: 30px;
+    padding: 8px 18px;
+    border-radius: 10px;
+    border: 1px solid #e4a0a040;
+}
+
+.delete-btn:hover {
+    background: #ff888820;
+}
+
+/* 手机布局 */
+
+@media (max-width: 760px) {
+    .scene {
+        grid-template-columns: 1fr 1fr;
+        gap: 22px 10px;
+        padding: 15px 10px 160px;
+    }
+
+    .tree-wrap {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        width: 220px;
+    }
+
+    .wish {
+        width: 98px;
+        height: 80px;
+        padding: 9px;
+    }
+
+    .wish-text {
+        font-size: 12px;
+    }
+
+    .wish-area {
+        gap: 12px 8px;
+        align-self: start;
+    }
+
+    .panel {
+        flex-wrap: wrap;
+        bottom: 12px;
+    }
+
+    #wishText {
+        flex: 1 1 100%;
+    }
+
+    #wishAuthor {
+        flex: 1;
     }
 }
 
-.layer{
-
-    position:absolute;
-    left:50%;
-    transform:translateX(-50%);
-}
-
-.l1{
-    top:60px;
-    border-left:90px solid transparent;
-    border-right:90px solid transparent;
-    border-bottom:170px solid #157a30;
-}
-
-.l2{
-    top:140px;
-    border-left:140px solid transparent;
-    border-right:140px solid transparent;
-    border-bottom:220px solid #118936;
-}
-
-.l3{
-    top:260px;
-    border-left:190px solid transparent;
-    border-right:190px solid transparent;
-    border-bottom:260px solid #17a546;
-}
-
-.trunk{
-
-    position:absolute;
-
-    bottom:0;
-
-    left:50%;
-
-    transform:translateX(-50%);
-
-    width:70px;
-    height:90px;
-
-    background:#6c4328;
-}
-
-/* 彩灯 */
-
-.light{
-
-    position:absolute;
-
-    width:12px;
-    height:12px;
-
-    border-radius:50%;
-
-    animation:blink 1.2s infinite alternate;
-}
-
-@keyframes blink{
-
-    from{
-        opacity:.4;
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
     }
-
-    to{
-        opacity:1;
-        box-shadow:
-        0 0 12px currentColor,
-        0 0 24px currentColor;
-    }
-}
-
-/* 愿望区 */
-
-#wishes{
-
-    position:fixed;
-    inset:0;
-    z-index:10;
-}
-
-.wish{
-
-    position:absolute;
-
-    width:100px;
-
-    min-height:70px;
-
-    padding:18px;
-
-    border-radius:26px;
-
-    background:
-    rgba(37,49,83,.88);
-
-    color:white;
-
-    backdrop-filter:blur(10px);
-
-    border:
-    1px solid rgba(255,255,255,.2);
-
-    cursor:pointer;
-
-    box-shadow:
-    0 0 20px rgba(255,255,180,.4),
-    0 0 60px rgba(255,255,180,.2);
-
-    animation:
-    floatWish 8s ease-in-out infinite,
-    glowWish 4s ease-in-out infinite;
-}
-
-@keyframes floatWish{
-
-    0%{
-        transform:translate(0,0);
-    }
-
-    25%{
-        transform:translate(8px,-12px);
-    }
-
-    50%{
-        transform:translate(-10px,4px);
-    }
-
-    75%{
-        transform:translate(12px,12px);
-    }
-
-    100%{
-        transform:translate(0,0);
-    }
-}
-
-@keyframes glowWish{
-
-    0%,100%{
-        opacity:.85;
-    }
-
-    50%{
-        opacity:1;
-        box-shadow:
-        0 0 20px white,
-        0 0 40px gold,
-        0 0 60px cyan;
-    }
-}
-
-.wish-text{
-
-    text-align:center;
-
-    font-size:15px;
-
-    font-weight:bold;
-
-    line-height:1.4;
-}
-
-.wish-author{
-
-    margin-top:10px;
-
-    text-align:right;
-
-    color:#ddd;
-
-    font-size:17px;
-}
-
-/* 输入区域 */
-
-.panel{
-
-    position:fixed;
-
-    bottom:20px;
-
-    left:50%;
-
-    transform:
-    translateX(-50%);
-
-    display:flex;
-
-    gap:10px;
-
-    z-index:10000;
-}
-
-.panel input{
-
-    padding:12px;
-
-    width:220px;
-
-    border:none;
-    border-radius:10px;
-}
-
-.panel button{
-
-    padding:12px 20px;
-
-    border:none;
-
-    border-radius:10px;
-
-    cursor:pointer;
-
-    color:white;
-
-    background:#ff5b96;
-}
-
-/* 弹窗 */
-
-.modal{
-
-    display:none;
-
-    position:fixed;
-
-    inset:0;
-
-    background:rgba(0,0,0,.75);
-
-    z-index:50000;
-
-    justify-content:center;
-    align-items:center;
-}
-
-.modal-box{
-
-    width:70%;
-
-    max-width:700px;
-
-    background:white;
-
-    padding:40px;
-
-    border-radius:20px;
-
-    color:#333;
-}
-
-.big-text{
-
-    text-align:center;
-
-    font-size:48px;
-
-    font-weight:bold;
-}
-
-.big-author{
-
-    margin-top:25px;
-
-    text-align:right;
-
-    font-size:24px;
-}
-
-.close-btn{
-
-    margin-top:30px;
-
-    padding:10px 20px;
 }
 </style>
 </head>
 
 <body>
 
-<div id="stars"></div>
-<div id="wishes"></div>
+<div id="sky"></div>
 
-<div class="tree-wrap">
+<header>
+    <h1>Christmas Wish Tree</h1>
+    <p class="subtitle">让每一个小小的愿望闪闪发光</p>
+</header>
 
-    <div class="tree">
+<main class="scene">
 
-        <div class="star-top">★</div>
+    <div id="leftWishes" class="wish-area"></div>
 
-        <div class="layer l1"></div>
-        <div class="layer l2"></div>
-        <div class="layer l3"></div>
+    <div class="tree-wrap">
 
-        <div class="trunk"></div>
+        <svg viewBox="0 0 320 480">
 
-        <div id="lights"></div>
+            <defs>
+
+                <linearGradient id="green"
+                    x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#39875f"/>
+                    <stop offset="50%" stop-color="#15563c"/>
+                    <stop offset="100%" stop-color="#083525"/>
+                </linearGradient>
+
+                <linearGradient id="gold">
+                    <stop offset="0%" stop-color="#fff6c4"/>
+                    <stop offset="100%" stop-color="#dca443"/>
+                </linearGradient>
+
+                <radialGradient id="halo">
+                    <stop offset="0%" stop-color="#ffe8a0"
+                        stop-opacity=".3"/>
+                    <stop offset="100%" stop-color="#ffe8a0"
+                        stop-opacity="0"/>
+                </radialGradient>
+
+                <filter id="glow">
+                    <feGaussianBlur stdDeviation="3"
+                        result="blur"/>
+                    <feMerge>
+                        <feMergeNode in="blur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                </filter>
+
+            </defs>
+
+            <!-- 树后光晕 -->
+            <ellipse cx="160" cy="245"
+                rx="160" ry="235" fill="url(#halo)"/>
+
+            <!-- 雪地 -->
+            <ellipse cx="160" cy="455"
+                rx="130" ry="18" fill="#d5e9ff"
+                opacity=".15"/>
+
+            <!-- 树干 -->
+            <rect x="140" y="390" width="40"
+                height="60" rx="5" fill="#795139"/>
+
+            <!-- 树叶 -->
+            <path d="M160 220 L310 416
+                Q160 455 10 416 Z"
+                fill="url(#green)"/>
+
+            <path d="M160 145 L275 325
+                Q160 365 45 325 Z"
+                fill="url(#green)"/>
+
+            <path d="M160 85 L235 230
+                Q160 265 85 230 Z"
+                fill="url(#green)"/>
+
+            <path d="M160 48 L205 150
+                Q160 175 115 150 Z"
+                fill="url(#green)"/>
+
+            <!-- 金色丝带 -->
+            <g fill="none" stroke="#eac47b"
+                stroke-width="3" opacity=".9">
+
+                <path d="M120 135 Q175 180 201 151"/>
+                <path d="M93 220 Q173 271 230 225"/>
+                <path d="M60 309 Q170 375 260 322"/>
+                <path d="M28 403 Q170 465 288 409"/>
+
+            </g>
+
+            <!-- 装饰灯 -->
+            <g id="treeLights"></g>
+
+            <!-- 顶部星星 -->
+            <polygon class="top-star"
+                points="160,10 169,31 192,33
+                174,48 180,71 160,58
+                140,71 146,48 128,33 151,31"
+                fill="url(#gold)"
+                filter="url(#glow)"/>
+
+            <!-- 礼物 -->
+            <rect x="73" y="421" width="48"
+                height="33" rx="3" fill="#a63c54"/>
+            <rect x="94" y="421" width="6"
+                height="33" fill="#f0c577"/>
+            <rect x="73" y="431" width="48"
+                height="6" fill="#f0c577"/>
+
+            <rect x="205" y="429" width="42"
+                height="26" rx="3" fill="#497fa5"/>
+            <rect x="223" y="429" width="6"
+                height="26" fill="#f0c577"/>
+            <rect x="205" y="438" width="42"
+                height="6" fill="#f0c577"/>
+
+        </svg>
+
+        <div class="tree-caption">
+            Make a wish, believe in magic.
+        </div>
+
+        <div id="counter" class="counter"></div>
 
     </div>
 
-</div>
+    <div id="rightWishes" class="wish-area"></div>
 
-<div class="panel">
+</main>
+
+<form class="panel" id="wishForm">
 
     <input id="wishText"
-    placeholder="请输入愿望">
+        placeholder="✨ 写下你的圣诞愿望..."
+        maxlength="500"
+        required>
 
     <input id="wishAuthor"
-    placeholder="许愿人">
+        placeholder="你的名字"
+        maxlength="30">
 
-    <button onclick="addWish()">
-        添加愿望
+    <button class="add-btn" type="submit">
+        许愿 ✦
     </button>
 
-</div>
+</form>
 
 <div id="modal" class="modal">
 
     <div class="modal-box">
 
-        <div id="modalContent"></div>
+        <button class="close-btn" id="closeBtn">
+            ×
+        </button>
 
-        <center>
-            <button
-             class="close-btn"
-             onclick="closeModal()">
+        <div class="modal-decoration">✧</div>
 
-             关闭
+        <div id="modalText" class="big-text"></div>
 
-            </button>
-        </center>
+        <div id="modalAuthor" class="big-author"></div>
+
+        <button id="deleteBtn" class="delete-btn">
+            删除愿望
+        </button>
 
     </div>
 
@@ -463,265 +589,275 @@ body{
 
 <script>
 
-/************
- 星空
-************/
+const $ = id => document.getElementById(id);
 
-for(let i=0;i<150;i++){
-
-    let star=document.createElement('div');
-
-    star.className='star';
-
-    star.style.left=Math.random()*100+'%';
-
-    star.style.top=Math.random()*100+'%';
-
-    star.style.animationDelay=
-    Math.random()*2+'s';
-
-    stars.appendChild(star);
-}
-
-/************
- 雪花
-************/
-
-for(let i=0;i<50;i++){
-
-    let snow=document.createElement('div');
-
-    snow.className='snow';
-
-    snow.innerHTML='❄';
-
-    snow.style.left=
-    Math.random()*100+'%';
-
-    snow.style.fontSize=
-    (12+Math.random()*20)+'px';
-
-    snow.style.animationDuration=
-    (8+Math.random()*12)+'s';
-
-    snow.style.animationDelay=
-    Math.random()*10+'s';
-
-    document.body.appendChild(snow);
-}
-
-/************
- 树灯
-************/
-
-const colors=[
-'#ff4444',
-'#ffd700',
-'#42f5ff',
-'#ff66cc',
-'#aaff55'
+const palette = [
+    ['#f8b5ce', '#e78cb32b'],
+    ['#9cdeff', '#72bce82b'],
+    ['#ffe2a0', '#e7be632b'],
+    ['#cbb5ff', '#ac8ce82b'],
+    ['#a3e8ca', '#72cfab2b']
 ];
 
-for(let i=0;i<50;i++){
+/* 星空 */
 
-    let light=
-    document.createElement('div');
+for (let i = 0; i < 160; i++) {
 
-    light.className='light';
+    const star = document.createElement('div');
 
-    light.style.left=
-    (40+Math.random()*330)+'px';
+    star.className = 'star';
 
-    light.style.top=
-    (40+Math.random()*400)+'px';
+    const size = 1 + Math.random() * 2.5;
 
-    let c=
-    colors[
-        Math.floor(
-            Math.random()*colors.length
-        )
-    ];
+    star.style.width = size + 'px';
+    star.style.height = size + 'px';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.animationDelay = -Math.random() * 3 + 's';
 
-    light.style.background=c;
-    light.style.color=c;
-
-    lights.appendChild(light);
+    $('sky').appendChild(star);
 }
 
-/************
- 网格布局防重叠
-************/
+/* 雪花 */
 
-const usedCells=[];
+for (let i = 0; i < 45; i++) {
 
-const CELL_W=270;
-const CELL_H=170;
+    const snow = document.createElement('div');
 
-function getFreePosition(){
+    snow.className = 'snow';
 
-    const cols=Math.floor(
-        window.innerWidth/CELL_W
-    );
+    snow.textContent = i % 3 === 0 ? '❄' : '•';
 
-    const rows=Math.floor(
-        (window.innerHeight-150)/CELL_H
-    );
+    snow.style.left = Math.random() * 100 + '%';
+    snow.style.fontSize = 5 + Math.random() * 14 + 'px';
+    snow.style.opacity = .25 + Math.random() * .6;
+    snow.style.animationDuration = 9 + Math.random() * 15 + 's';
+    snow.style.animationDelay = -Math.random() * 20 + 's';
 
-    for(let i=0;i<cols*rows;i++){
+    $('sky').appendChild(snow);
+}
 
-        if(!usedCells.includes(i)){
+/* 彩灯只生成在树叶范围内 */
 
-            usedCells.push(i);
+const lightColors = [
+    '#ffe29c',
+    '#ff8a9c',
+    '#8feaff',
+    '#f9f8d9',
+    '#c7b4ff'
+];
 
-            const row=
-            Math.floor(i/cols);
+const sections = [
+    [80, 150, 40],
+    [125, 230, 72],
+    [195, 325, 110],
+    [285, 415, 145]
+];
 
-            const col=
-            i%cols;
+for (const [top, bottom, width] of sections) {
 
-            return {
+    for (let i = 0; i < 19; i++) {
 
-                x:
-                col*CELL_W+
-                20+
-                Math.random()*40,
+        const ratio = .25 + Math.random() * .75;
 
-                y:
-                row*CELL_H+
-                20+
-                Math.random()*40
-            };
-        }
+        const y = top + ratio * (bottom - top);
+
+        const x = 160 +
+            (Math.random() * 2 - 1) * width * ratio;
+
+        const light = document.createElementNS(
+            'http://www.w3.org/2000/svg',
+            'circle'
+        );
+
+        light.setAttribute('cx', x);
+        light.setAttribute('cy', y);
+        light.setAttribute('r', 2.2 + Math.random() * 2);
+
+        light.setAttribute(
+            'fill',
+            lightColors[
+                Math.floor(Math.random() * lightColors.length)
+            ]
+        );
+
+        light.setAttribute('filter', 'url(#glow)');
+        light.setAttribute('class', 'tree-light');
+
+        light.style.animationDelay =
+            -Math.random() * 3 + 's';
+
+        $('treeLights').appendChild(light);
+    }
+}
+
+/* 读取本地愿望 */
+
+let wishes = [];
+
+try {
+
+    const saved = localStorage.getItem('wishes');
+
+    if (saved !== null) {
+
+        const data = JSON.parse(saved);
+
+        wishes = Array.isArray(data) ? data : [];
+
+    } else {
+
+        wishes = [
+            { wish: '世界和平', author: '张三' },
+            { wish: 'Merry Christmas!', author: 'Alice' },
+            { wish: '每天都开心', author: 'Emma' },
+            { wish: '家人健康平安', author: '匿名' },
+            { wish: 'Dreams come true', author: 'Jenny' },
+            { wish: '新的一年越来越好', author: 'Lucy' }
+        ];
     }
 
-    return {
+} catch {
 
-        x:50,
-        y:50
-    };
+    wishes = [];
 }
 
-/************
- 愿望
-************/
+let selectedIndex = -1;
 
-function renderWish(wish,author){
+function saveWishes() {
 
-    const card=
-    document.createElement('div');
-
-    card.className='wish';
-
-    card.innerHTML=`
-    <div class="wish-text">
-        ${wish}
-    </div>
-
-    <div class="wish-author">
-        —— ${author}
-    </div>
-    `;
-
-    const pos=
-    getFreePosition();
-
-    card.style.left=
-    pos.x+'px';
-
-    card.style.top=
-    pos.y+'px';
-
-    card.onclick=()=>{
-
-        modalContent.innerHTML=`
-
-        <div class="big-text">
-            ${wish}
-        </div>
-
-        <div class="big-author">
-            —— ${author}
-        </div>
-
-        `;
-
-        modal.style.display='flex';
-    };
-
-    wishes.appendChild(card);
+    try {
+        localStorage.setItem(
+            'wishes',
+            JSON.stringify(wishes)
+        );
+    } catch {
+        alert('本地存储不可用，愿望可能无法永久保存。');
+    }
 }
 
-function addWish(){
+/* 显示愿望 */
 
-    const wish=
-    wishText.value.trim();
+function renderWishes() {
 
-    const author=
-    wishAuthor.value.trim() || '匿名';
+    $('leftWishes').replaceChildren();
+    $('rightWishes').replaceChildren();
 
-    if(!wish) return;
+    wishes.forEach((item, index) => {
 
-    const data=
-    JSON.parse(
-    localStorage.getItem('wishes')
-    || '[]');
+        const card = document.createElement('button');
 
-    data.push({
-        wish,
-        author
+        card.className = 'wish';
+        card.type = 'button';
+
+        const color = palette[index % palette.length];
+
+        card.style.setProperty('--glow', color[0]);
+        card.style.setProperty('--tint', color[1]);
+
+        card.style.animationDelay =
+            -(index % 7) * .7 + 's';
+
+        const text = document.createElement('div');
+
+        text.className = 'wish-text';
+        text.textContent = item.wish;
+
+        const author = document.createElement('div');
+
+        author.className = 'wish-author';
+        author.textContent = '— ' + item.author;
+
+        card.append(text, author);
+
+        card.onclick = () => openModal(index);
+
+        const target = index % 2 === 0
+            ? $('leftWishes')
+            : $('rightWishes');
+
+        target.appendChild(card);
     });
 
-    localStorage.setItem(
-        'wishes',
-        JSON.stringify(data)
-    );
-
-    renderWish(wish,author);
-
-    wishText.value='';
+    $('counter').textContent =
+        '✦ 已收集 ' + wishes.length + ' 个美好愿望 ✦';
 }
 
-function closeModal(){
+/* 添加愿望 */
 
-    modal.style.display='none';
-}
+$('wishForm').addEventListener('submit', event => {
 
-/************
- 加载历史愿望
-************/
+    event.preventDefault();
 
-const saved=
-JSON.parse(
-localStorage.getItem('wishes')
-|| '[]'
-);
+    const wish = $('wishText').value.trim();
 
-saved.forEach(item=>{
+    const author =
+        $('wishAuthor').value.trim() || '匿名';
 
-    renderWish(
-        item.wish,
-        item.author
-    );
+    if (!wish) return;
+
+    wishes.push({ wish, author });
+
+    saveWishes();
+    renderWishes();
+
+    $('wishText').value = '';
+    $('wishText').focus();
 });
 
-/************
- 默认演示
-************/
+/* 点击放大 */
 
-if(saved.length===0){
+function openModal(index) {
 
-    [
-        ['世界和平','张三'],
-        ['Merry Christmas!','Alice'],
-        ['Happy New Year!','Emma']
-    ].forEach(item=>{
+    selectedIndex = index;
 
-        renderWish(
-            item[0],
-            item[1]
-        );
-    });
+    $('modalText').textContent = wishes[index].wish;
+
+    $('modalAuthor').textContent =
+        '— ' + wishes[index].author;
+
+    $('modal').style.display = 'flex';
 }
+
+function closeModal() {
+
+    $('modal').style.display = 'none';
+
+    selectedIndex = -1;
+}
+
+/* 删除愿望 */
+
+$('deleteBtn').onclick = () => {
+
+    if (selectedIndex < 0) return;
+
+    if (!confirm('确定删除这个愿望吗？')) return;
+
+    wishes.splice(selectedIndex, 1);
+
+    saveWishes();
+    renderWishes();
+    closeModal();
+};
+
+$('closeBtn').onclick = closeModal;
+
+$('modal').onclick = event => {
+
+    if (event.target === $('modal')) {
+        closeModal();
+    }
+};
+
+document.addEventListener('keydown', event => {
+
+    if (event.key === 'Escape') {
+        closeModal();
+    }
+});
+
+renderWishes();
 
 </script>
 
