@@ -2,12 +2,10 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>🎄 Christmas Wish Tree</title>
 
 <style>
-
 *{
     margin:0;
     padding:0;
@@ -18,19 +16,17 @@ body{
     overflow:hidden;
     height:100vh;
     font-family:"Microsoft YaHei",sans-serif;
-
-    background:
-    linear-gradient(
+    background:linear-gradient(
         to bottom,
-        #02101d,
-        #0a2340,
-        #123f5f
+        #03152b,
+        #0a2d4f,
+        #0f486f
     );
 }
 
 /* 星空 */
 
-.stars{
+#stars{
     position:fixed;
     inset:0;
 }
@@ -39,8 +35,8 @@ body{
     position:absolute;
     width:3px;
     height:3px;
-    background:white;
     border-radius:50%;
+    background:white;
     animation:twinkle 2s infinite;
 }
 
@@ -58,13 +54,13 @@ body{
 /* 雪花 */
 
 .snow{
-    position:absolute;
+    position:fixed;
     color:white;
-    user-select:none;
-    animation:snowFall linear infinite;
+    pointer-events:none;
+    animation:snow linear infinite;
 }
 
-@keyframes snowFall{
+@keyframes snow{
 
     from{
         transform:translateY(-10vh);
@@ -75,14 +71,14 @@ body{
     }
 }
 
-/* 树 */
+/* 圣诞树 */
 
-.tree-container{
+.tree-wrap{
 
     position:absolute;
 
     left:50%;
-    top:52%;
+    top:50%;
 
     transform:
     translate(-50%,-50%);
@@ -91,10 +87,8 @@ body{
 }
 
 .tree{
-
     width:420px;
     height:560px;
-
     position:relative;
 }
 
@@ -102,24 +96,24 @@ body{
 
     position:absolute;
 
-    top:-35px;
+    top:-50px;
+
     left:50%;
 
-    transform:
-    translateX(-50%);
-
-    font-size:70px;
+    transform:translateX(-50%);
 
     color:gold;
 
-    z-index:9999;
+    font-size:80px;
 
-    animation:pulse 2s infinite;
+    z-index:9999;
 
     text-shadow:
     0 0 20px gold,
     0 0 40px gold,
-    0 0 70px gold;
+    0 0 80px gold;
+
+    animation:pulse 2s infinite;
 }
 
 @keyframes pulse{
@@ -134,51 +128,45 @@ body{
 .layer{
 
     position:absolute;
-
     left:50%;
-
     transform:translateX(-50%);
 }
 
 .l1{
-    top:40px;
-
+    top:60px;
     border-left:90px solid transparent;
     border-right:90px solid transparent;
-    border-bottom:160px solid #147d33;
+    border-bottom:170px solid #157a30;
 }
 
 .l2{
-    top:120px;
-
+    top:140px;
     border-left:140px solid transparent;
     border-right:140px solid transparent;
-    border-bottom:220px solid #0f8f35;
+    border-bottom:220px solid #118936;
 }
 
 .l3{
-    top:240px;
-
+    top:260px;
     border-left:190px solid transparent;
     border-right:190px solid transparent;
-    border-bottom:260px solid #19a541;
+    border-bottom:260px solid #17a546;
 }
 
 .trunk{
 
     position:absolute;
 
-    width:70px;
-    height:90px;
-
     bottom:0;
 
     left:50%;
 
-    transform:
-    translateX(-50%);
+    transform:translateX(-50%);
 
-    background:#6b4125;
+    width:70px;
+    height:90px;
+
+    background:#6c4328;
 }
 
 /* 彩灯 */
@@ -187,13 +175,12 @@ body{
 
     position:absolute;
 
-    width:14px;
-    height:14px;
+    width:12px;
+    height:12px;
 
     border-radius:50%;
 
-    animation:
-    blink 1.2s infinite alternate;
+    animation:blink 1.2s infinite alternate;
 }
 
 @keyframes blink{
@@ -204,103 +191,115 @@ body{
 
     to{
         opacity:1;
-
         box-shadow:
-        0 0 15px currentColor,
-        0 0 30px currentColor;
+        0 0 12px currentColor,
+        0 0 24px currentColor;
     }
 }
 
-/* 愿望 */
+/* 愿望区 */
 
 #wishes{
 
     position:fixed;
     inset:0;
-
-    z-index:50;
+    z-index:10;
 }
 
 .wish{
 
     position:absolute;
 
-    max-width:260px;
+    width:240px;
 
-    padding:12px 18px;
+    min-height:110px;
 
-    border-radius:20px;
+    padding:18px;
+
+    border-radius:26px;
+
+    background:
+    rgba(37,49,83,.88);
 
     color:white;
 
-    text-align:center;
+    backdrop-filter:blur(10px);
+
+    border:
+    1px solid rgba(255,255,255,.2);
 
     cursor:pointer;
 
-    backdrop-filter:blur(8px);
-
-    background:
-    rgba(255,255,255,.12);
-
-    border:
-    1px solid rgba(255,255,255,.4);
+    box-shadow:
+    0 0 20px rgba(255,255,180,.4),
+    0 0 60px rgba(255,255,180,.2);
 
     animation:
     floatWish 8s ease-in-out infinite,
-    glowWish 3s ease-in-out infinite;
-}
-
-.wish:hover{
-
-    transform:scale(1.1);
+    glowWish 4s ease-in-out infinite;
 }
 
 @keyframes floatWish{
 
     0%{
-        transform:
-        translate(0,0);
+        transform:translate(0,0);
     }
 
     25%{
-        transform:
-        translate(10px,-12px);
+        transform:translate(8px,-12px);
     }
 
     50%{
-        transform:
-        translate(-12px,5px);
+        transform:translate(-10px,4px);
     }
 
     75%{
-        transform:
-        translate(10px,15px);
+        transform:translate(12px,12px);
     }
 
     100%{
-        transform:
-        translate(0,0);
+        transform:translate(0,0);
     }
 }
 
 @keyframes glowWish{
 
     0%,100%{
-        opacity:.8;
+        opacity:.85;
     }
 
     50%{
-
         opacity:1;
-
         box-shadow:
-        0 0 15px white,
-        0 0 25px gold,
-        0 0 40px cyan;
+        0 0 20px white,
+        0 0 40px gold,
+        0 0 60px cyan;
     }
 }
 
-/* 输入栏 */
+.wish-text{
+
+    text-align:center;
+
+    font-size:30px;
+
+    font-weight:bold;
+
+    line-height:1.4;
+}
+
+.wish-author{
+
+    margin-top:12px;
+
+    text-align:right;
+
+    color:#ddd;
+
+    font-size:17px;
+}
+
+/* 输入区域 */
 
 .panel{
 
@@ -317,10 +316,6 @@ body{
 
     gap:10px;
 
-    flex-wrap:wrap;
-
-    justify-content:center;
-
     z-index:10000;
 }
 
@@ -328,11 +323,10 @@ body{
 
     padding:12px;
 
-    border:none;
-
-    border-radius:10px;
-
     width:220px;
+
+    border:none;
+    border-radius:10px;
 }
 
 .panel button{
@@ -343,13 +337,11 @@ body{
 
     border-radius:10px;
 
-    background:#ff4081;
+    cursor:pointer;
 
     color:white;
 
-    cursor:pointer;
-
-    font-weight:bold;
+    background:#ff5b96;
 }
 
 /* 弹窗 */
@@ -362,19 +354,19 @@ body{
 
     inset:0;
 
-    background:
-    rgba(0,0,0,.75);
+    background:rgba(0,0,0,.75);
 
-    z-index:20000;
+    z-index:50000;
 
     justify-content:center;
     align-items:center;
 }
 
-.modal-content{
+.modal-box{
 
-    width:80%;
-    max-width:600px;
+    width:70%;
+
+    max-width:700px;
 
     background:white;
 
@@ -382,40 +374,42 @@ body{
 
     border-radius:20px;
 
-    text-align:center;
-
     color:#333;
 }
 
-.modal-content h2{
-    margin-bottom:20px;
+.big-text{
+
+    text-align:center;
+
+    font-size:48px;
+
+    font-weight:bold;
 }
 
-.modal-content button{
+.big-author{
 
-    margin-top:20px;
+    margin-top:25px;
 
-    border:none;
+    text-align:right;
 
-    background:#ff4081;
+    font-size:24px;
+}
 
-    color:white;
+.close-btn{
+
+    margin-top:30px;
 
     padding:10px 20px;
-
-    border-radius:10px;
 }
-
 </style>
 </head>
 
 <body>
 
-<div class="stars" id="stars"></div>
-
+<div id="stars"></div>
 <div id="wishes"></div>
 
-<div class="tree-container">
+<div class="tree-wrap">
 
     <div class="tree">
 
@@ -427,7 +421,7 @@ body{
 
         <div class="trunk"></div>
 
-        <div id="decorations"></div>
+        <div id="lights"></div>
 
     </div>
 
@@ -435,31 +429,33 @@ body{
 
 <div class="panel">
 
-    <input
-        id="wishText"
-        placeholder="写下你的圣诞愿望">
+    <input id="wishText"
+    placeholder="请输入愿望">
 
-    <input
-        id="signature"
-        placeholder="署名">
+    <input id="wishAuthor"
+    placeholder="许愿人">
 
     <button onclick="addWish()">
-        🎁 发送愿望
+        添加愿望
     </button>
 
 </div>
 
-<div class="modal" id="modal">
+<div id="modal" class="modal">
 
-    <div class="modal-content">
+    <div class="modal-box">
 
-        <h2>🎄 Christmas Wish</h2>
+        <div id="modalContent"></div>
 
-        <div id="modalText"></div>
+        <center>
+            <button
+             class="close-btn"
+             onclick="closeModal()">
 
-        <button onclick="closeModal()">
-            关闭
-        </button>
+             关闭
+
+            </button>
+        </center>
 
     </div>
 
@@ -467,181 +463,265 @@ body{
 
 <script>
 
-/* 星空 */
+/************
+ 星空
+************/
 
 for(let i=0;i<150;i++){
 
-    const s=document.createElement('div');
+    let star=document.createElement('div');
 
-    s.className='star';
+    star.className='star';
 
-    s.style.left=Math.random()*100+"%";
-    s.style.top=Math.random()*100+"%";
+    star.style.left=Math.random()*100+'%';
 
-    s.style.animationDelay=
-        Math.random()*2+"s";
+    star.style.top=Math.random()*100+'%';
 
-    document
-    .getElementById('stars')
-    .appendChild(s);
+    star.style.animationDelay=
+    Math.random()*2+'s';
+
+    stars.appendChild(star);
 }
 
-/* 雪花 */
+/************
+ 雪花
+************/
 
-for(let i=0;i<60;i++){
+for(let i=0;i<50;i++){
 
-    const snow=document.createElement('div');
+    let snow=document.createElement('div');
 
     snow.className='snow';
+
     snow.innerHTML='❄';
 
     snow.style.left=
-        Math.random()*100+'%';
+    Math.random()*100+'%';
 
     snow.style.fontSize=
-        (10+Math.random()*18)+'px';
+    (12+Math.random()*20)+'px';
 
     snow.style.animationDuration=
-        (8+Math.random()*8)+'s';
+    (8+Math.random()*12)+'s';
 
     snow.style.animationDelay=
-        Math.random()*8+'s';
+    Math.random()*10+'s';
 
     document.body.appendChild(snow);
 }
 
-/* 彩灯 */
-
-const deco=document.getElementById('decorations');
+/************
+ 树灯
+************/
 
 const colors=[
 '#ff4444',
 '#ffd700',
-'#55ffff',
+'#42f5ff',
 '#ff66cc',
-'#99ff66'
+'#aaff55'
 ];
 
-for(let i=0;i<45;i++){
+for(let i=0;i<50;i++){
 
-    let l=document.createElement('div');
+    let light=
+    document.createElement('div');
 
-    l.className='light';
+    light.className='light';
 
-    l.style.left=
-        (40+Math.random()*320)+'px';
+    light.style.left=
+    (40+Math.random()*330)+'px';
 
-    l.style.top=
-        (40+Math.random()*400)+'px';
+    light.style.top=
+    (40+Math.random()*400)+'px';
 
-    l.style.background=
-        colors[Math.floor(
+    let c=
+    colors[
+        Math.floor(
             Math.random()*colors.length
-        )];
+        )
+    ];
 
-    l.style.color=l.style.background;
+    light.style.background=c;
+    light.style.color=c;
 
-    deco.appendChild(l);
+    lights.appendChild(light);
 }
 
-/* 愿望 */
+/************
+ 网格布局防重叠
+************/
+
+const usedCells=[];
+
+const CELL_W=270;
+const CELL_H=170;
+
+function getFreePosition(){
+
+    const cols=Math.floor(
+        window.innerWidth/CELL_W
+    );
+
+    const rows=Math.floor(
+        (window.innerHeight-150)/CELL_H
+    );
+
+    for(let i=0;i<cols*rows;i++){
+
+        if(!usedCells.includes(i)){
+
+            usedCells.push(i);
+
+            const row=
+            Math.floor(i/cols);
+
+            const col=
+            i%cols;
+
+            return {
+
+                x:
+                col*CELL_W+
+                20+
+                Math.random()*40,
+
+                y:
+                row*CELL_H+
+                20+
+                Math.random()*40
+            };
+        }
+    }
+
+    return {
+
+        x:50,
+        y:50
+    };
+}
+
+/************
+ 愿望
+************/
+
+function renderWish(wish,author){
+
+    const card=
+    document.createElement('div');
+
+    card.className='wish';
+
+    card.innerHTML=`
+    <div class="wish-text">
+        ${wish}
+    </div>
+
+    <div class="wish-author">
+        —— ${author}
+    </div>
+    `;
+
+    const pos=
+    getFreePosition();
+
+    card.style.left=
+    pos.x+'px';
+
+    card.style.top=
+    pos.y+'px';
+
+    card.onclick=()=>{
+
+        modalContent.innerHTML=`
+
+        <div class="big-text">
+            ${wish}
+        </div>
+
+        <div class="big-author">
+            —— ${author}
+        </div>
+
+        `;
+
+        modal.style.display='flex';
+    };
+
+    wishes.appendChild(card);
+}
 
 function addWish(){
 
     const wish=
-    document.getElementById(
-        'wishText'
-    ).value.trim();
+    wishText.value.trim();
 
-    const sign=
-    document.getElementById(
-        'signature'
-    ).value.trim();
+    const author=
+    wishAuthor.value.trim() || '匿名';
 
     if(!wish) return;
 
-    const item=
-    document.createElement('div');
+    const data=
+    JSON.parse(
+    localStorage.getItem('wishes')
+    || '[]');
 
-    item.className='wish';
+    data.push({
+        wish,
+        author
+    });
 
-    item.innerHTML=
-    `
-    <strong>🎁 愿望</strong><br>
-    ${wish}
-    `;
+    localStorage.setItem(
+        'wishes',
+        JSON.stringify(data)
+    );
 
-    item.style.left=
-    (5+Math.random()*85)+"%";
+    renderWish(wish,author);
 
-    item.style.top=
-    (5+Math.random()*70)+"%";
-
-    item.style.animationDelay=
-    (Math.random()*5)+"s";
-
-    item.onclick=()=>{
-
-        document
-        .getElementById(
-            'modalText'
-        ).innerHTML=
-        `
-        <p style="font-size:28px">
-        ${wish}
-        </p>
-
-        <br>
-
-        <p>
-        ✍ ${sign || '匿名'}
-        </p>
-        `;
-
-        document
-        .getElementById(
-            'modal'
-        ).style.display='flex';
-    };
-
-    document
-    .getElementById('wishes')
-    .appendChild(item);
-
-    document
-    .getElementById(
-        "wishText"
-    ).value="";
+    wishText.value='';
 }
 
 function closeModal(){
 
-    document
-    .getElementById(
-        'modal'
-    ).style.display='none';
+    modal.style.display='none';
 }
 
-/* 默认愿望 */
+/************
+ 加载历史愿望
+************/
 
-[
-["身体健康","Alice"],
-["梦想成真","Bob"],
-["世界和平","Emma"],
-["升职加薪","James"],
-["天天开心","Sophia"]
-].forEach(v=>{
+const saved=
+JSON.parse(
+localStorage.getItem('wishes')
+|| '[]'
+);
 
-    document.getElementById(
-        'wishText'
-    ).value=v[0];
+saved.forEach(item=>{
 
-    document.getElementById(
-        'signature'
-    ).value=v[1];
-
-    addWish();
+    renderWish(
+        item.wish,
+        item.author
+    );
 });
+
+/************
+ 默认演示
+************/
+
+if(saved.length===0){
+
+    [
+        ['世界和平','张三'],
+        ['身体健康','Alice'],
+        ['梦想成真','Emma']
+    ].forEach(item=>{
+
+        renderWish(
+            item[0],
+            item[1]
+        );
+    });
+}
 
 </script>
 
