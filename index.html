@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Wishes Tree</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(to bottom,#031427,#0b2d52,#07203a);
+    color:white;
+}
+
+.scene{
+    position:relative;
+    width:100%;
+    height:100vh;
+}
+
+.stars{
+    position:absolute;
+    inset:0;
+}
+
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite;
+}
+
+@keyframes twinkle{
+    0%,100%{opacity:.2}
+    50%{opacity:1}
+}
+
+.tree-container{
+    position:absolute;
+    left:50%;
+    top:48%;
+    transform:translate(-50%,-50%);
+}
+
+.tree{
+    position:relative;
+    width:400px;
+    height:520px;
+}
+
+.layer{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+.l1{
+    top:40px;
+    border-left:90px solid transparent;
+    border-right:90px solid transparent;
+    border-bottom:160px solid #0b7d29;
+}
+
+.l2{
+    top:120px;
+    border-left:130px solid transparent;
+    border-right:130px solid transparent;
+    border-bottom:200px solid #0b8f31;
+}
+
+.l3{
+    top:220px;
+    border-left:170px solid transparent;
+    border-right:170px solid transparent;
+    border-bottom:240px solid #0aa338;
+}
+
+.trunk{
+    position:absolute;
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:65px;
+    height:90px;
+    background:#6b3e16;
+}
+
+.star-top{
+   position:absolute;
+   left:50%;
+   top:0;
+   transform:translateX(-50%);
+   font-size:60px;
+   color:gold;
+   text-shadow:0 0 20px gold,
+               0 0 40px gold;
+   animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    50%{
+        transform:translateX(-50%) scale(1.2);
+    }
+}
+
+.light{
+    position:absolute;
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    animation:blink 1.5s infinite alternate;
+}
+
+@keyframes blink{
+    from{
+        opacity:.4;
+    }
+    to{
+        opacity:1;
+        box-shadow:0 0 15px currentColor;
+    }
+}
+
+.ornament{
+    position:absolute;
+    width:16px;
+    height:16px;
+    border-radius:50%;
+}
+
+.sparkle{
+    position:absolute;
+    color:white;
+    font-size:18px;
+    animation:sparkle 2s infinite;
+}
+
+@keyframes sparkle{
+    0%,100%{
+        opacity:.2;
+        transform:scale(.5);
+    }
+    50%{
+        opacity:1;
+        transform:scale(1.4);
+    }
+}
+
+.wishes{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+}
+
+.wish{
+    position:absolute;
+    white-space:nowrap;
+    color:#fff;
+    padding:10px 18px;
+    border-radius:25px;
+    background:rgba(255,255,255,.15);
+    border:1px solid rgba(255,255,255,.3);
+    backdrop-filter:blur(4px);
+    text-shadow:0 0 10px white;
+    font-size:15px;
+    animation:floatLeft linear forwards;
+}
+
+@keyframes floatLeft{
+    from{
+        transform:translateX(100vw);
+    }
+    to{
+        transform:translateX(-150vw);
+    }
+}
+
+.input-panel{
+    position:absolute;
+    left:50%;
+    bottom:20px;
+    transform:translateX(-50%);
+    width:min(900px,95%);
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    justify-content:center;
+    z-index:100;
+}
+
+input{
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    min-width:170px;
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    border-radius:10px;
+    background:#e91e63;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ff4081;
+}
+</style>
+</head>
+<body>
+
+<div class="scene">
+
+<div class="stars" id="stars"></div>
+
+<div class="tree-container">
+    <div class="tree">
+
+        <div class="star-top">★</div>
+
+        <div class="layer l1"></div>
+        <div class="layer l2"></div>
+        <div class="layer l3"></div>
+
+        <div class="trunk"></div>
+
+        <div id="decorations"></div>
+    </div>
+</div>
+
+<div class="wishes" id="wishes"></div>
+
+<div class="input-panel">
+    <input id="wishText" placeholder="Enter your Christmas wish">
+    <input id="signature" placeholder="Your name">
+    <button onclick="addWish()">Send Wish 🎄</button>
+</div>
+
+</div>
+
+<script>
+const stars=document.getElementById('stars');
+for(let i=0;i<150;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    s.style.left=Math.random()*100+'%';
+    s.style.top=Math.random()*100+'%';
+    s.style.animationDelay=Math.random()*2+'s';
+    stars.appendChild(s);
+}
+
+const deco=document.getElementById('decorations');
+
+for(let i=0;i<40;i++){
+    const l=document.createElement('div');
+    l.className='light';
+
+    const colors=['red','gold','cyan','lime','pink'];
+
+    l.style.color=colors[Math.floor(Math.random()*colors.length)];
+    l.style.background=l.style.color;
+
+    l.style.left=(40+Math.random()*300)+'px';
+    l.style.top=(60+Math.random()*360)+'px';
+    l.style.animationDelay=Math.random()*2+'s';
+
+    deco.appendChild(l);
+}
+
+for(let i=0;i<25;i++){
+    const o=document.createElement('div');
+    o.className='ornament';
+
+    const colors=['#ff5252','#ffd740','#64ffda','#ff80ab'];
+
+    o.style.background=colors[Math.floor(Math.random()*colors.length)];
+    o.style.left=(40+Math.random()*300)+'px';
+    o.style.top=(80+Math.random()*340)+'px';
+
+    deco.appendChild(o);
+}
+
+for(let i=0;i<40;i++){
+    const sp=document.createElement('div');
+    sp.className='sparkle';
+    sp.innerHTML='✦';
+
+    sp.style.left=Math.random()*100+'%';
+    sp.style.top=Math.random()*100+'%';
+    sp.style.animationDelay=Math.random()*2+'s';
+
+    document.querySelector('.scene').appendChild(sp);
+}
+
+function addWish(){
+
+    const wish=document.getElementById('wishText').value.trim();
+    const sign=document.getElementById('signature').value.trim();
+
+    if(!wish) return;
+
+    const item=document.createElement('div');
+    item.className='wish';
+
+    item.textContent=`🎁 ${wish} — ${sign || 'Anonymous'}`;
+
+    item.style.top=(20 + Math.random()*60)+'%';
+
+    const duration=15 + Math.random()*10;
+    item.style.animationDuration=duration+'s';
+
+    document.getElementById('wishes').appendChild(item);
+
+    setTimeout(()=>{
+        item.remove();
+    },duration*1000);
+
+    document.getElementById('wishText').value='';
+}
+
+[
+ "Health and happiness for everyone",
+ "Peace around the world",
+ "Dreams come true",
+ "Success in the coming year"
+].forEach((w,i)=>{
+    setTimeout(()=>{
+        document.getElementById('wishText').value=w;
+        addWish();
+    },i*1200);
+});
+</script>
+
+</body>
+</html>
